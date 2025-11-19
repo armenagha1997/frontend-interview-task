@@ -1,0 +1,75 @@
+:root {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #f8fafc;
+  background-color: #020617;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --bg: radial-gradient(circle at top, #0f172a, #020617 60%);
+  --surface-card: rgba(15, 23, 42, 0.7);
+  --surface-1: rgba(148, 163, 184, 0.1);
+  --surface-2: rgba(148, 163, 184, 0.2);
+  --surface-accent: rgba(37, 99, 235, 0.15);
+  --surface-popover: #0f172a;
+  --border-subtle: rgba(148, 163, 184, 0.2);
+  --border-strong: rgba(148, 163, 184, 0.4);
+  --grid-line: rgba(148, 163, 184, 0.2);
+  --text-strong: #f8fafc;
+  --text-muted: rgba(226, 232, 240, 0.7);
+  --cursor: rgba(248, 250, 252, 0.8);
+  --accent: #2563eb;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: #f8fafc;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Light theme */
+[data-theme='light'] {
+  color: #0f172a;
+  background-color: #ffffff;
+  --bg: linear-gradient(to bottom, #f8fafc, #ffffff);
+  --surface-card: rgba(255, 255, 255, 0.9);
+  --surface-1: rgba(15, 23, 42, 0.05);
+  --surface-2: rgba(15, 23, 42, 0.1);
+  --surface-accent: rgba(37, 99, 235, 0.1);
+  --surface-popover: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.15);
+  --border-strong: rgba(15, 23, 42, 0.3);
+  --grid-line: rgba(15, 23, 42, 0.15);
+  --text-strong: #0f172a;
+  --text-muted: rgba(15, 23, 42, 0.6);
+  --cursor: rgba(15, 23, 42, 0.7);
+  --accent: #2563eb;
+}
+
+[data-theme='light'] body {
+  background: var(--bg);
+  color: #0f172a;
+}

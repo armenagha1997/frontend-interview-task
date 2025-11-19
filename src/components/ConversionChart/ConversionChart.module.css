@@ -1,0 +1,197 @@
+.chartWrapper {
+  width: 100%;
+  min-height: 360px;
+  height: clamp(360px, 45vw, 520px);
+  position: relative;
+}
+
+.chartWrapper[data-pannable='true'] {
+  cursor: grab;
+}
+
+.chartWrapper[data-pannable='true'][data-panning='true'] {
+  cursor: grabbing;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.controlGroup {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.tooltip {
+  background: var(--surface-popover);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  padding: 0.85rem;
+  box-shadow: 0 12px 30px rgb(15 23 42 / 0.12);
+  min-width: 220px;
+}
+
+.tooltipHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin-bottom: 0.5rem;
+}
+
+.range {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.tooltipBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tooltipRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+}
+
+.metrics {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  gap: 0.15rem;
+}
+
+.metricValue {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-strong);
+}
+
+.metricMeta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.zoomControls {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 6px 20px rgb(15 23 42 / 0.12);
+  z-index: 10;
+}
+
+.zoomButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 0.4rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: var(--text-strong);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: grid;
+  place-items: center;
+}
+
+.zoomButton:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+.zoomButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.zoomButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chartWrapper[data-exporting='true'] .zoomControls {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.resetZoom {
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-strong);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.resetZoom:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.exportButton {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exportButton:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.exportButton:active {
+  transform: translateY(0);
+}
+
+
+
