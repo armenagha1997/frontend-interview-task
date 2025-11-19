@@ -71,3 +71,38 @@ You can open it using **[Lunacy](https://icons8.ru/lunacy)** — a free Sketch-c
   - Implemented and bonus features
   - Local setup instructions
 
+---
+
+## Implementation Summary
+
+### Visualization Library
+- Built with **Recharts** on top of React + TypeScript for responsive charts, tooltips, and zooming behavior.
+
+### Implemented Features
+- Conversion-rate line chart that auto-adjusts axes based on visible variations.
+- Variation selector enforcing at least one active line.
+- Day/Week granularity toggle, line style selector (line, smooth, area), and light/dark theme toggle.
+- Accessible tooltips, keyboard-friendly controls, and responsive layout spanning 671–1300 px.
+- Bonus functionality: drag-to-pan, scroll-to-pan, zoom/reset, and PNG export with hidden UI chrome.
+
+### Local Setup
+1. Install dependencies: `npm install`
+2. Start the dev server: `npm run dev`
+3. Open the Vite URL shown in the terminal (default `http://localhost:5173`)
+
+### Deploying to GitHub Pages
+1. Install helper: `npm install --save-dev gh-pages`
+2. Ensure `vite.config.ts` sets `base: '/frontend-interview-task/'` (replace with your repo name).
+3. Add scripts to `package.json`:
+   ```json
+   "scripts": {
+     "dev": "vite",
+     "build": "tsc && vite build",
+     "preview": "vite preview",
+     "predeploy": "npm run build",
+     "deploy": "gh-pages -d dist"
+   }
+   ```
+4. Run `npm run deploy` to publish the `dist` folder to the `gh-pages` branch.
+5. In GitHub → Settings → Pages, choose the `gh-pages` branch and root folder; the site will be available at `https://<username>.github.io/<repo>/`.
+
